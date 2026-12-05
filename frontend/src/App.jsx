@@ -192,7 +192,7 @@ export default function App() {
       <main className="workspace">
         <section className="panel">
           <div className="panel-header">
-            <span className="lang-badge py">Python</span>
+            <span className="lang-badge py">Prompt/Python code</span>
             <button
               className="ghost-btn"
               onClick={() => {
