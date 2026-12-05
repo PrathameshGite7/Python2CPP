@@ -108,7 +108,7 @@ export default function App() {
           >
             &larr; Home
           </button>
-          <h1>NoChill AI</h1>
+          <h1>RoastBox</h1>
           <span className="subtitle">Zero-Filter Roast Engine</span>
         </div>
 
