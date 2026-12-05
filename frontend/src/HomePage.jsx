@@ -134,8 +134,8 @@ int main() {
       <section className="quick-templates">
         <p className="templates-label">Or jump straight in with a template:</p>
         <div className="template-buttons">
-          <button onClick={() => onOpenConverter("fibonacci")}>
-            Fibonacci Sequence
+          <button onClick={() => onOpenConverter("Python_Prompt")}>
+            Python_Prompt
           </button>
           <button onClick={() => onOpenConverter("primes")}>
             Prime Number Sieve
