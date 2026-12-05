@@ -5,7 +5,9 @@ export default function HomePage({ onOpenConverter, apiOnline }) {
 
       <nav className="home-nav">
         <div className="brand">
-          <span className="logo-mark">{`</>`}</span>
+          <span className="logo-mark" aria-hidden="true">
+            🔥
+          </span>
           <h1>RoastBox</h1>
         </div>
 
@@ -40,13 +42,14 @@ export default function HomePage({ onOpenConverter, apiOnline }) {
         <span className="hero-pill">Zero Filter AI • Maximum Sarcasm</span>
 
         <h2 className="hero-title">
-          Turn Normal Texts into Pure Emotional Damage{" "}
-          <span className="gradient-text">High-Performance Roasting</span>
+          Turn Normal Texts into{" "}
+          <span className="gradient-text">Pure Emotional Damage</span>
         </h2>
 
         <p className="hero-subtitle">
-          Type a message, excuse, or bold claim and get roasted in seconds—zero politeness, 
-          relentless sarcasm, and brutally honest comebacks.
+          Drop an excuse, bold claim, or questionable life update and get
+          roasted in seconds—zero politeness, relentless sarcasm, and brutally
+          honest comebacks.
         </p>
 
         <div className="hero-actions">
@@ -58,7 +61,7 @@ export default function HomePage({ onOpenConverter, apiOnline }) {
           </button>
           <button
             className="secondary-cta"
-            onClick={() => onOpenConverter("primes")}
+            onClick={() => onOpenConverter("gymBro")}
           >
             Try Savage Demo
           </button>
@@ -71,10 +74,9 @@ export default function HomePage({ onOpenConverter, apiOnline }) {
               <span className="preview-file">your_excuse.txt</span>
             </div>
             <pre className="preview-code">
-              <code>{`def sum_squares(n):
-    return sum(i * i for i in range(n))
-
-print(sum_squares(100000))`}</code>
+              <code>{`I'm finally locking in tomorrow.
+5 AM wake-up, gym, 6 hours of deep work,
+and zero scrolling on my phone.`}</code>
             </pre>
           </div>
 
@@ -88,17 +90,10 @@ print(sum_squares(100000))`}</code>
               <span className="preview-file">reality_check.txt</span>
             </div>
             <pre className="preview-code">
-              <code>{`#include <iostream>
-
-long long sum_squares(long long n) {
-    long long total = 0;
-    for (long long i = 0; i < n; ++i) total += i * i;
-    return total;
-}
-
-int main() {
-    std::cout << sum_squares(100000) << '\\n';
-}`}</code>
+              <code>{`Your snooze button is about to set a new
+world record. Set your alarm for 11:30 AM,
+close the productivity reels, and stop
+lying to both of us.`}</code>
             </pre>
           </div>
         </div>
@@ -106,41 +101,43 @@ int main() {
 
       <section className="features">
         <div className="feature-card">
-          <h3>100% Local & Private</h3>
+          <h3>Zero Sugarcoating</h3>
           <p>
-            Powered by your local Ollama server. Your source code never leaves
-            your computer.
+            No robotic apologies or polite AI fluff. Every reply targets your
+            excuses with sharp, context-aware sarcasm.
           </p>
         </div>
 
         <div className="feature-card">
-          <h3>System-Aware Output</h3>
+          <h3>Actually Useful Too</h3>
           <p>
-            Automatically reads your OS, CPU cores, SIMD features, and local
-            compiler toolchain.
+            Ask about code, life advice, or bad decisions—RoastBox drags your
+            logic first and still gives you a real answer.
           </p>
         </div>
 
         <div className="feature-card">
-          <h3>Copy & Export Ready</h3>
+          <h3>Copy &amp; Share Ready</h3>
           <p>
-            Clean C++ code stripped of markdown clutter, ready to copy or
-            download as a <code>.cpp</code> file.
+            One-click copy or download your reality check as a <code>.txt</code>{" "}
+            file to drop straight into the group chat.
           </p>
         </div>
       </section>
 
       <section className="quick-templates">
-        <p className="templates-label">Or jump straight in with a template:</p>
+        <p className="templates-label">
+          Or jump straight in with a classic excuse:
+        </p>
         <div className="template-buttons">
-          <button onClick={() => onOpenConverter("Python_Prompt")}>
-            Python_Prompt
+          <button onClick={() => onOpenConverter("lockIn")}>
+            5 AM Lock-In Excuse
           </button>
-          <button onClick={() => onOpenConverter("primes")}>
-            Prime Number Sieve
+          <button onClick={() => onOpenConverter("gymBro")}>
+            Gym Membership Lie
           </button>
-          <button onClick={() => onOpenConverter("quicksort")}>
-            Quicksort Algorithm
+          <button onClick={() => onOpenConverter("textingEx")}>
+            2 AM Text to Ex
           </button>
         </div>
       </section>
