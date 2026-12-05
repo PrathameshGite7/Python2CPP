@@ -214,6 +214,16 @@ export default function App() {
           />
         </section>
 
+        <div className="convert-middle">
+          <button
+            className="convert-btn"
+            onClick={handleConvert}
+            disabled={loading}
+          >
+            {loading ? "Converting..." : "Convert \u2192"}
+          </button>
+        </div>
+
         <section className="panel">
           <div className="panel-header">
             <span className="lang-badge cpp">C++</span>
@@ -243,16 +253,6 @@ export default function App() {
           </pre>
         </section>
       </main>
-
-      <footer className="footer">
-        <button
-          className="convert-btn"
-          onClick={handleConvert}
-          disabled={loading}
-        >
-          {loading ? "Converting..." : "Convert to C++"}
-        </button>
-      </footer>
     </div>
   );
 }
