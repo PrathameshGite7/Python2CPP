@@ -42,13 +42,13 @@ export default function HomePage({ onOpenConverter, apiOnline }) {
         <span className="hero-pill">Zero Filter AI • Maximum Sarcasm</span>
 
         <h2 className="hero-title">
-          Turn Normal Texts into{" "}
+          Turn Normal Talks into{" "}
           <span className="gradient-text">Pure Emotional Damage</span>
         </h2>
 
         <p className="hero-subtitle">
           Drop an excuse, bold claim, or questionable life update and get
-          roasted in seconds—zero politeness, relentless sarcasm, and brutally
+          roasted in seconds zero politeness, relentless sarcasm, and brutally
           honest comebacks.
         </p>
 
