@@ -18,12 +18,12 @@
   justify-content: center;
   padding: 5px 9px;
   border-radius: 8px;
-  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
-  font-size: 0.85rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: #58a6ff;
-  background: rgba(56, 139, 253, 0.14);
-  border: 1px solid rgba(88, 166, 255, 0.35);
+  color: #ff7b54;
+  background: rgba(249, 115, 22, 0.14);
+  border: 1px solid rgba(249, 115, 22, 0.4);
 }
 
 .subtitle {
@@ -58,19 +58,19 @@
 .lang-badge {
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   letter-spacing: 0.02em;
 }
 
 .lang-badge.py {
-  background: rgba(56, 139, 253, 0.18);
-  color: #58a6ff;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
 }
 
 .lang-badge.cpp {
-  background: rgba(163, 113, 247, 0.18);
-  color: #bc8cff;
+  background: rgba(239, 68, 68, 0.18);
+  color: #ff6b6b;
 }
 
 /* ================= HOME PAGE ================= */
@@ -96,8 +96,8 @@
   height: 460px;
   background: radial-gradient(
     ellipse at center,
-    rgba(88, 166, 255, 0.18) 0%,
-    rgba(163, 113, 247, 0.12) 45%,
+    rgba(239, 68, 68, 0.22) 0%,
+    rgba(249, 115, 22, 0.14) 45%,
     transparent 75%
   );
   pointer-events: none;
@@ -140,7 +140,7 @@
 
 .nav-cta:hover {
   background: #30363d;
-  border-color: #58a6ff;
+  border-color: #f97316;
 }
 
 .hero {
@@ -155,9 +155,9 @@
 .hero-pill {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #a5d6ff;
-  background: rgba(56, 139, 253, 0.12);
-  border: 1px solid rgba(88, 166, 255, 0.3);
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.35);
   padding: 6px 14px;
   border-radius: 999px;
 }
@@ -172,7 +172,7 @@
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, #58a6ff 0%, #bc8cff 55%, #3fb950 100%);
+  background: linear-gradient(90deg, #ff4d4d 0%, #f97316 55%, #fbbf24 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -194,7 +194,7 @@
 }
 
 .primary-cta {
-  background: linear-gradient(135deg, #238636, #2ea043);
+  background: linear-gradient(135deg, #dc2626, #ea580c);
   color: #ffffff;
   border: 1px solid rgba(240, 246, 252, 0.15);
   border-radius: 10px;
@@ -202,14 +202,14 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(35, 134, 54, 0.3);
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
   transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
 }
 
 .primary-cta:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
-  box-shadow: 0 12px 28px rgba(46, 160, 67, 0.4);
+  box-shadow: 0 12px 28px rgba(234, 88, 12, 0.45);
 }
 
 .secondary-cta {
@@ -226,7 +226,7 @@
 
 .secondary-cta:hover {
   background: #21262d;
-  border-color: #8b949e;
+  border-color: #f97316;
   transform: translateY(-2px);
 }
 
@@ -270,11 +270,14 @@
 }
 
 .preview-code {
-  padding: 14px;
-  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: #c9d1d9;
+  padding: 16px;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #e6edf3;
+  white-space: pre-wrap;
+  word-break: break-word;
   overflow-x: auto;
 }
 
@@ -284,7 +287,7 @@
   justify-content: center;
   font-size: 1.4rem;
   font-weight: 700;
-  color: #58a6ff;
+  color: #f97316;
   padding: 0 4px;
 }
 
@@ -303,7 +306,7 @@
 }
 
 .feature-card:hover {
-  border-color: #58a6ff;
+  border-color: #f97316;
   transform: translateY(-2px);
 }
 
@@ -320,8 +323,8 @@
 }
 
 .feature-card code {
-  color: #bc8cff;
-  background: rgba(163, 113, 247, 0.12);
+  color: #fb923c;
+  background: rgba(249, 115, 22, 0.12);
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -358,11 +361,11 @@
 
 .template-buttons button:hover {
   background: #21262d;
-  border-color: #bc8cff;
+  border-color: #ef4444;
   color: #f0f6fc;
 }
 
-/* ================= CONVERTER PAGE ================= */
+/* ================= ROAST WORKSPACE PAGE ================= */
 
 .app {
   display: flex;
@@ -419,7 +422,7 @@
 .examples button:hover,
 .ghost-btn:hover:not(:disabled) {
   background: #30363d;
-  border-color: #8b949e;
+  border-color: #f97316;
 }
 
 .ghost-btn:disabled {
@@ -474,22 +477,27 @@
 .code-output {
   flex: 1;
   width: 100%;
-  padding: 16px;
+  padding: 18px;
   background: #0d1117;
   color: #e6edf3;
-  font-family: "Cascadia Code", "Fira Code", Consolas, Monaco, monospace;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.65;
   overflow: auto;
   border: none;
   outline: none;
   resize: none;
-  tab-size: 4;
 }
 
 .code-output {
-  white-space: pre;
+  white-space: pre-wrap;
+  word-break: break-word;
   margin: 0;
+}
+
+.code-output code {
+  font-family: inherit;
 }
 
 .convert-middle {
@@ -499,25 +507,29 @@
 }
 
 .convert-btn {
-  background: #238636;
+  background: linear-gradient(135deg, #dc2626, #ea580c);
   color: #ffffff;
-  border: 1px solid rgba(240, 246, 252, 0.1);
+  border: 1px solid rgba(240, 246, 252, 0.15);
   border-radius: 8px;
-  padding: 12px 20px;
+  padding: 12px 22px;
   font-size: 0.95rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.3);
+  transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
 }
 
 .convert-btn:hover:not(:disabled) {
-  background: #2ea043;
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.42);
 }
 
 .convert-btn:disabled {
-  background: #1f4d2b;
-  color: #8b949e;
+  background: #5c2214;
+  color: #9ca3af;
+  box-shadow: none;
   cursor: wait;
 }
 

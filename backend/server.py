@@ -1,6 +1,4 @@
 import os
-import re
-import json
 import traceback
 import httpx
 from fastapi import FastAPI, HTTPException
@@ -8,7 +6,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from openai import OpenAI
 from dotenv import load_dotenv
-from system_info import retrieve_system_info
 
 load_dotenv()
 
@@ -20,9 +17,6 @@ client = OpenAI(
 
 model = os.getenv("LLM_MODEL", "qwen2.5vl:3b")
 frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
-
-system_info = retrieve_system_info()
-system_info_json = json.dumps(system_info, indent=2)
 
 app = FastAPI(title="Ultimate Roaster")
 
@@ -100,59 +94,37 @@ You are the user's savage AI companion: brutally funny, sarcastic, technically i
 
 @app.get("/")
 def home():
-    return {"message": "Python to C++ API is running"}
+    return {"message": "Ultimate Roaster API is running"}
 
 
 @app.post("/api/convert")
-def convert_code(request: CodeRequest):
+def roast_user(request: CodeRequest):
     try:
-        python_code = request.python_code
+        user_text = request.python_code
 
-        if not python_code.strip():
+        if not user_text.strip():
             raise HTTPException(
                 status_code=400,
-                detail="Please enter Python code."
+                detail="Type something first—I can't roast an empty box.",
             )
-
-        user_prompt = f"""
-Port this Python code to C++.
-
-System information:
-{system_info_json}
-
-Python code:
-
-{python_code}
-"""
 
         response = client.chat.completions.create(
             model=model,
             messages=[
                 {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
+                {"role": "user", "content": user_text},
             ],
-            temperature=0,
+            temperature=0.85,
         )
 
-        cpp_code = response.choices[0].message.content
+        reply = response.choices[0].message.content
 
-        if not cpp_code or not cpp_code.strip():
+        if not reply or not reply.strip():
             raise ValueError("Model returned an empty response.")
-
-        # Extract code inside Markdown fences if present, otherwise clean raw text
-        match = re.search(
-            r"```(?:cpp|c\+\+)?\s*(.*?)```",
-            cpp_code,
-            flags=re.DOTALL | re.IGNORECASE,
-        )
-        if match:
-            cpp_code = match.group(1).strip()
-        else:
-            cpp_code = cpp_code.strip()
 
         return {
             "success": True,
-            "cpp_code": cpp_code,
+            "cpp_code": reply.strip(),
         }
 
     except HTTPException:
