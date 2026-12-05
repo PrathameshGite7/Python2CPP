@@ -5,14 +5,7 @@ import "./App.css";
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 const EXAMPLES = {
-  fibonacci: `def fibonacci(n):
-    a, b = 0, 1
-    for _ in range(n):
-        a, b = b, a + b
-    return a
-
-if __name__ == "__main__":
-    print(fibonacci(40))`,
+  Python_Prompt: `Write a Python function named add() that takes two numbers as input, calculates their sum, and returns the result. Then convert the Python function into equivalent C++ code.`,
 
   primes: `def count_primes(limit):
     sieve = [True] * (limit + 1)
@@ -41,7 +34,7 @@ print(quicksort([33, 10, 55, 71, 29, 3, 18]))`,
 
 export default function App() {
   const [page, setPage] = useState("home");
-  const [pythonCode, setPythonCode] = useState(EXAMPLES.fibonacci);
+  const [pythonCode, setPythonCode] = useState(EXAMPLES.Python_Prompt);
   const [cppCode, setCppCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -157,8 +150,8 @@ export default function App() {
         <div className="header-actions">
           <div className="examples">
             <span>Examples:</span>
-            <button onClick={() => setPythonCode(EXAMPLES.fibonacci)}>
-              Fibonacci
+            <button onClick={() => setPythonCode(EXAMPLES.Python_Prompt)}>
+              Python_Prompt
             </button>
             <button onClick={() => setPythonCode(EXAMPLES.primes)}>
               Prime Sieve
