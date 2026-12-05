@@ -5,37 +5,17 @@ import "./App.css";
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 const EXAMPLES = {
-  Python_Prompt: `Write a Python function named add() that takes two numbers as input, calculates their sum, and returns the result. Then convert the Python function into equivalent C++ code.`,
+  lockIn: `I'm finally locking in tomorrow. 5 AM wake-up, gym, 6 hours of deep work, and zero scrolling on my phone.`,
 
-  primes: `def count_primes(limit):
-    sieve = [True] * (limit + 1)
-    sieve[0] = sieve[1] = False
-    p = 2
-    while p * p <= limit:
-        if sieve[p]:
-            for i in range(p * p, limit + 1, p):
-                sieve[i] = False
-        p += 1
-    return sum(sieve)
+  gymBro: `I paid for a 1-year gym membership three months ago and went twice. Basically, I'm in my bulking phase right now.`,
 
-print(count_primes(100000))`,
-
-  quicksort: `def quicksort(arr):
-    if len(arr) <= 1:
-        return arr
-    pivot = arr[len(arr) // 2]
-    left = [x for x in arr if x < pivot]
-    mid = [x for x in arr if x == pivot]
-    right = [x for x in arr if x > pivot]
-    return quicksort(left) + mid + quicksort(right)
-
-print(quicksort([33, 10, 55, 71, 29, 3, 18]))`,
+  textingEx: `Thinking about texting my ex "hey, hope you're doing well" at 2 AM just to be mature and check in.`,
 };
 
 export default function App() {
   const [page, setPage] = useState("home");
-  const [pythonCode, setPythonCode] = useState(EXAMPLES.Python_Prompt);
-  const [cppCode, setCppCode] = useState("");
+  const [userMessage, setUserMessage] = useState(EXAMPLES.lockIn);
+  const [roastOutput, setRoastOutput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
@@ -49,19 +29,19 @@ export default function App() {
 
   const handleOpenConverter = (exampleKey) => {
     if (exampleKey && EXAMPLES[exampleKey]) {
-      setPythonCode(EXAMPLES[exampleKey]);
-      setCppCode("");
+      setUserMessage(EXAMPLES[exampleKey]);
+      setRoastOutput("");
       setError("");
     }
     setPage("converter");
   };
 
-  const handleConvert = async () => {
+  const handleRoast = async () => {
     setError("");
     setCopied(false);
 
-    if (!pythonCode.trim()) {
-      setError("Please enter Python code before converting.");
+    if (!userMessage.trim()) {
+      setError("Type something first—I can't roast an empty box.");
       return;
     }
 
@@ -70,20 +50,20 @@ export default function App() {
       const response = await fetch(`${API_BASE}/api/convert`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ python_code: pythonCode }),
+        body: JSON.stringify({ python_code: userMessage }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.detail || "Conversion failed.");
+        throw new Error(data.detail || "Roast failed to load.");
       }
 
-      setCppCode(data.cpp_code || "");
+      setRoastOutput(data.cpp_code || "");
     } catch (err) {
       setError(
         err.message === "Failed to fetch"
-          ? "Cannot reach backend at http://localhost:8000. Make sure FastAPI is running."
+          ? "Cannot reach the server right now. Wait 30 seconds for it to wake up and try again."
           : err.message
       );
     } finally {
@@ -91,35 +71,20 @@ export default function App() {
     }
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === "Tab") {
-      e.preventDefault();
-      const { selectionStart, selectionEnd } = e.target;
-      const updated =
-        pythonCode.substring(0, selectionStart) +
-        "    " +
-        pythonCode.substring(selectionEnd);
-      setPythonCode(updated);
-      requestAnimationFrame(() => {
-        e.target.selectionStart = e.target.selectionEnd = selectionStart + 4;
-      });
-    }
-  };
-
   const handleCopy = async () => {
-    if (!cppCode) return;
-    await navigator.clipboard.writeText(cppCode);
+    if (!roastOutput) return;
+    await navigator.clipboard.writeText(roastOutput);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleDownload = () => {
-    if (!cppCode) return;
-    const blob = new Blob([cppCode], { type: "text/x-c++src" });
+    if (!roastOutput) return;
+    const blob = new Blob([roastOutput], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "converted.cpp";
+    link.download = "reality_check.txt";
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -143,21 +108,21 @@ export default function App() {
           >
             &larr; Home
           </button>
-          <h1>Python &rarr; C++</h1>
-          <span className="subtitle">Local LLM Transpiler</span>
+          <h1>NoChill AI</h1>
+          <span className="subtitle">Zero-Filter Roast Engine</span>
         </div>
 
         <div className="header-actions">
           <div className="examples">
-            <span>Examples:</span>
-            <button onClick={() => setPythonCode(EXAMPLES.Python_Prompt)}>
-              Python_Prompt
+            <span>Try a Roast:</span>
+            <button onClick={() => setUserMessage(EXAMPLES.lockIn)}>
+              5 AM Excuse
             </button>
-            <button onClick={() => setPythonCode(EXAMPLES.primes)}>
-              Prime Sieve
+            <button onClick={() => setUserMessage(EXAMPLES.gymBro)}>
+              Gym Membership
             </button>
-            <button onClick={() => setPythonCode(EXAMPLES.quicksort)}>
-              Quicksort
+            <button onClick={() => setUserMessage(EXAMPLES.textingEx)}>
+              2 AM Text
             </button>
           </div>
 
@@ -185,12 +150,12 @@ export default function App() {
       <main className="workspace">
         <section className="panel">
           <div className="panel-header">
-            <span className="lang-badge py">Prompt/Python code</span>
+            <span className="lang-badge py">Your Excuse / Message</span>
             <button
               className="ghost-btn"
               onClick={() => {
-                setPythonCode("");
-                setCppCode("");
+                setUserMessage("");
+                setRoastOutput("");
                 setError("");
               }}
             >
@@ -199,49 +164,51 @@ export default function App() {
           </div>
           <textarea
             className="code-editor"
-            value={pythonCode}
-            onChange={(e) => setPythonCode(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Paste or write your Python code here..."
-            spellCheck={false}
+            value={userMessage}
+            onChange={(e) => setUserMessage(e.target.value)}
+            placeholder="Drop your excuse, bold claim, or life update here..."
+            spellCheck={true}
           />
         </section>
 
         <div className="convert-middle">
           <button
             className="convert-btn"
-            onClick={handleConvert}
+            onClick={handleRoast}
             disabled={loading}
           >
-            {loading ? "Converting..." : "Convert \u2192"}
+            {loading ? "Cooking..." : "Roast Me \u2192"}
           </button>
         </div>
 
         <section className="panel">
           <div className="panel-header">
-            <span className="lang-badge cpp">C++</span>
+            <span className="lang-badge cpp">Reality Check</span>
             <div className="panel-actions">
               <button
                 className="ghost-btn"
                 onClick={handleCopy}
-                disabled={!cppCode}
+                disabled={!roastOutput}
               >
                 {copied ? "Copied!" : "Copy"}
               </button>
               <button
                 className="ghost-btn"
                 onClick={handleDownload}
-                disabled={!cppCode}
+                disabled={!roastOutput}
               >
-                Download .cpp
+                Download .txt
               </button>
             </div>
           </div>
-          <pre className="code-output">
+          <pre
+            className="code-output"
+            style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}
+          >
             <code>
               {loading
-                ? "// Translating Python to C++..."
-                : cppCode || "// Converted C++ code will appear here"}
+                ? "Cooking up your reality check..."
+                : roastOutput || "Your roast will appear here. Brace yourself."}
             </code>
           </pre>
         </section>

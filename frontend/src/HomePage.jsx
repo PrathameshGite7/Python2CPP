@@ -6,7 +6,7 @@ export default function HomePage({ onOpenConverter, apiOnline }) {
       <nav className="home-nav">
         <div className="brand">
           <span className="logo-mark">{`</>`}</span>
-          <h1>Py2CPP</h1>
+          <h1>RoastBox</h1>
         </div>
 
         <div className="home-nav-right">
@@ -31,23 +31,22 @@ export default function HomePage({ onOpenConverter, apiOnline }) {
             className="nav-cta"
             onClick={() => onOpenConverter()}
           >
-            Open Converter
+            Enter Roast Zone
           </button>
         </div>
       </nav>
 
       <main className="hero">
-        <span className="hero-pill">Local Ollama AI • Hardware-Aware C++</span>
+        <span className="hero-pill">Zero Filter AI • Maximum Sarcasm</span>
 
         <h2 className="hero-title">
-          Turn Python Scripts into{" "}
-          <span className="gradient-text">High-Performance C++</span>
+          Turn Normal Texts into Pure Emotional Damage{" "}
+          <span className="gradient-text">High-Performance Roasting</span>
         </h2>
 
         <p className="hero-subtitle">
-          Transpile Python code directly on your machine using your local LLM
-          and system compiler profile—no cloud APIs, no rate limits, instant
-          downloadable C++ output.
+          Type a message, excuse, or bold claim and get roasted in seconds—zero politeness, 
+          relentless sarcasm, and brutally honest comebacks.
         </p>
 
         <div className="hero-actions">
@@ -55,21 +54,21 @@ export default function HomePage({ onOpenConverter, apiOnline }) {
             className="primary-cta"
             onClick={() => onOpenConverter()}
           >
-            Start Converting &rarr;
+            Roast Me Now &rarr;
           </button>
           <button
             className="secondary-cta"
             onClick={() => onOpenConverter("primes")}
           >
-            Try Prime Demo
+            Try Savage Demo
           </button>
         </div>
 
         <div className="preview-card">
           <div className="preview-pane">
             <div className="preview-bar">
-              <span className="lang-badge py">Python</span>
-              <span className="preview-file">script.py</span>
+              <span className="lang-badge py">You</span>
+              <span className="preview-file">your_excuse.txt</span>
             </div>
             <pre className="preview-code">
               <code>{`def sum_squares(n):
@@ -85,8 +84,8 @@ print(sum_squares(100000))`}</code>
 
           <div className="preview-pane">
             <div className="preview-bar">
-              <span className="lang-badge cpp">C++</span>
-              <span className="preview-file">converted.cpp</span>
+              <span className="lang-badge cpp">RoastBox</span>
+              <span className="preview-file">reality_check.txt</span>
             </div>
             <pre className="preview-code">
               <code>{`#include <iostream>
