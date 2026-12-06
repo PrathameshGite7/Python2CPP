@@ -4,17 +4,9 @@ import "./App.css";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
-const EXAMPLES = {
-  lockIn: `I'm finally locking in tomorrow. 5 AM wake-up, gym, 6 hours of deep work, and zero scrolling on my phone.`,
-
-  gymBro: `I paid for a 1-year gym membership three months ago and went twice. Basically, I'm in my bulking phase right now.`,
-
-  textingEx: `Thinking about texting my ex "hey, hope you're doing well" at 2 AM just to be mature and check in.`,
-};
-
 export default function App() {
   const [page, setPage] = useState("home");
-  const [userMessage, setUserMessage] = useState(EXAMPLES.lockIn);
+  const [userMessage, setUserMessage] = useState("");
   const [roastOutput, setRoastOutput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -27,12 +19,8 @@ export default function App() {
       .catch(() => setApiOnline(false));
   }, []);
 
-  const handleOpenConverter = (exampleKey) => {
-    if (exampleKey && EXAMPLES[exampleKey]) {
-      setUserMessage(EXAMPLES[exampleKey]);
-      setRoastOutput("");
-      setError("");
-    }
+  const handleOpenConverter = () => {
+    setError("");
     setPage("converter");
   };
 
@@ -113,19 +101,6 @@ export default function App() {
         </div>
 
         <div className="header-actions">
-          <div className="examples">
-            <span>Try a Roast:</span>
-            <button onClick={() => setUserMessage(EXAMPLES.lockIn)}>
-              5 AM Excuse
-            </button>
-            <button onClick={() => setUserMessage(EXAMPLES.gymBro)}>
-              Gym Membership
-            </button>
-            <button onClick={() => setUserMessage(EXAMPLES.textingEx)}>
-              2 AM Text
-            </button>
-          </div>
-
           <div className="status">
             <span
               className={`dot ${
